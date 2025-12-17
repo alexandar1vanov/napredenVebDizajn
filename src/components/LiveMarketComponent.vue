@@ -53,6 +53,9 @@ const sortedCoins = computed(() => {
     if (sortBy.value === "volume") {
       return Number(b.volumeUsd24Hr) - Number(a.volumeUsd24Hr);
     }
+    if (sortBy.value === "reset") {
+      return [...coinStore.coinDataTop50];
+    }
     return 0;
   });
 });
@@ -76,6 +79,13 @@ const sortedCoins = computed(() => {
           @click="sortBy = 'volume'"
       >
         Sort by Volume 24h
+      </button>
+
+      <button
+          class="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-600"
+          @click="sortBy = 'reset'"
+      >
+        Reset
       </button>
     </div>
 
